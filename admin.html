@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Gold Qube Media</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;line-height:1.6;padding:20px}
+h1{color:#FFD700;text-align:center}.sub{text-align:center;color:#bbb;margin-bottom:20px}
+.box{background:#151515;padding:20px;border-radius:12px;margin-bottom:20px;border:1px solid #2a2a2a}
+.box h2{color:#FFD700;margin-bottom:12px;font-size:20px}
+input,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px solid #333;background:#222;color:#fff}
+button{background:#FFD700;border:none;padding:12px;width:100%;border-radius:30px;font-weight:bold;cursor:pointer;margin-top:6px}
+button.del{background:#ff4444;color:#fff;padding:6px 12px;width:auto;border-radius:20px;font-size:12px}
+.item{background:#222;padding:12px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item b{color:#FFD700}.item p{color:#bbb;font-size:13px}
+a{color:#FFD700}
+</style>
+</head>
+<body>
+<h1>GOLD QUBE ADMIN</h1><p class="sub">Add team, projects & client logos from your phone. <a href="index.html">View Site →</a></p>
+<div class="box"><h2>➕ Add Team Member</h2><input id="t-name" placeholder="Full Name - e.g. Jeci Silva Chinedu"><input id="t-role" placeholder="Role - e.g. Marketing Manager"><textarea id="t-bio" placeholder="Bio - short description"></textarea><input id="t-photo" placeholder="Photo URL - optional, paste image link"><button onclick="addTeam()">Add Team Member</button></div>
+<div class="box"><h2>👥 Team Members</h2><div id="team-list">Loading...</div></div>
+<div class="box"><h2>➕ Add Project</h2><input id="p-title" placeholder="Project Title - e.g. Branding for XYZ Company"><input id="p-category" placeholder="Category - e.g. Branding, Website"><textarea id="p-desc" placeholder="Description - what did you do?"></textarea><input id="p-img" placeholder="Image URL - optional"><button onclick="addProject()">Add Project</button></div>
+<div class="box"><h2>💼 Projects</h2><div id="proj-list">Loading...</div></div>
+<div class="box"><h2>➕ Add Client Logo</h2><input id="c-name" placeholder="Company Name"><input id="c-logo" placeholder="Logo URL - paste image link, or leave empty to show name"><button onclick="addClient()">Add Client</button></div>
+<div class="box"><h2>🏢 Client Logos</h2><div id="client-list">Loading...</div></div>
+<div class="box"><h2>📩 Messages From Website</h2><div id="msg-list">Loading...</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const client = supabase.createClient("https://uvisjlzmuuqjaastn.supabase.co","sb_publishable_8mvYVAk0fwjpN_f-mNxaSA_J3SqJZQo");
+async function load(){
+let {data:team}=await client.from('team_members').select('*').order('created_at',{ascending:true});
+document.getElementById('team-list').innerHTML=(team||[]).map(m=>`<div class="item"><div><b>${m.name}</b><p>${m.role||''} - ${m.bio||''}</p></div><button class="del" onclick="del('team_members',${m.id})">Delete</button></div>`).join('')||'No team yet';
+let {data:proj}=await client.from('projects').select('*').order('created_at',{ascending:false});
+document.getElementById('proj-list').innerHTML=(proj||[]).map(p=>`<div class="item"><div><b>${p.title}</b><p>${p.category||''} - ${p.description||''}</p></div><button class="del" onclick="del('projects',${p.id})">Delete</button></div>`).join('')||'No projects yet';
+let {data:cl}=await client.from('clients').select('*').order('created_at',{ascending:true});
+document.getElementById('client-list').innerHTML=(cl||[]).map(c=>`<div class="item"><div><b>${c.company_name}</b></div><button class="del" onclick="del('clients',${c.id})">Delete</button></div>`).join('')||'No clients yet';
+let {data:msgs}=await client.from('contacts').select('*').order('created_at',{ascending:false});
+document.getElementById('msg-list').innerHTML=(msgs||[]).map(m=>`<div class="item"><div><b>${m.name} - ${m.email}</b><p>${m.message}</p></div></div>`).join('')||'No messages yet';
+}
+async function addTeam(){let n=document.getElementById('t-name').value;let r=document.getElementById('t-role').value;let b=document.getElementById('t-bio').value;let p=document.getElementById('t-photo').value;if(!n)return alert('Enter name');await client.from('team_members').insert([{name:n,role:r,bio:b,photo_url:p}]);alert('Team added!');load();}
+async function addProject(){let t=document.getElementById('p-title').value;let c=document.getElementById('p-category').value;let d=document.getElementById('p-desc').value;let i=document.getElementById('p-img').value;if(!t)return alert('Enter title');await client.from('projects').insert([{title:t,category:c,description:d,image_url:i}]);alert('Project added!');load();}
+async function addClient(){let n=document.getElementById('c-name').value;let l=document.getElementById('c-logo').value;if(!n)return alert('Enter company name');await client.from('clients').insert([{company_name:n,logo_url:l}]);alert('Client added!');load();}
+async function del(table,id){if(!confirm('Delete this?'))return;await client.from(table).delete().eq('id',id);load();}
+load();
+</script>
+</body>
+</html>
