@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Qube Media - Your Brand Is Being Judged Before You Speak</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#f5f5f5;line-height:1.7}
+header{background:#111;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #FFD700}
+.logo{font-weight:bold;font-size:18px;color:#FFD700}.logo span{color:#fff}
+nav a{color:#fff;text-decoration:none;margin-left:10px;font-size:13px}
+.hero{padding:70px 20px;text-align:center;background:linear-gradient(180deg,#171200,#0a0a0a)}
+.hero h1{font-size:34px;max-width:700px;margin:0 auto}.hero h1 em{color:#FFD700;font-style:normal}
+.hero p{margin:18px auto;color:#d5d5d5;max-width:620px}
+.btn{display:inline-block;background:#FFD700;color:#000;padding:13px 26px;border-radius:30px;font-weight:bold;text-decoration:none;margin:6px 4px}
+.btn2{background:transparent;color:#fff;border:1px solid #fff}
+section{padding:50px 20px;max-width:950px;margin:auto}
+h2{color:#FFD700;text-align:center;margin-bottom:10px}.sub{text-align:center;color:#bbb;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:#151515;padding:22px;border-radius:12px;border:1px solid #2a2a2a}
+.card h3{color:#FFD700;margin-bottom:8px}.card p{color:#ccc;font-size:15px}
+.logos{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}.logo-item{background:#fff;color:#000;padding:15px 20px;border-radius:10px;font-weight:bold}
+footer{text-align:center;padding:25px;background:#111;color:#aaa;font-size:13px;line-height:1.8}
+@media(max-width:650px){.grid{grid-template-columns:1fr}nav a{font-size:11px;margin-left:6px}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="logo">GOLD<span> QUBE</span> MEDIA</div><nav><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Our Work</a><a href="team.html">Team</a><a href="contact.html">Contact</a></nav></header>
+<div class="hero"><p style="color:#FFD700;letter-spacing:2px;font-size:12px">GOLD QUBE MEDIA • VICTORIA ISLAND, LAGOS</p><h1>Your Brand Is Being Judged <em>Before You Speak.</em></h1><p>In 3 seconds, a client decides if you are serious or not — from your card, your website, your Instagram. We make sure that first impression works for you, not against you.</p><a class="btn" href="contact.html">Fix My First Impression</a><a class="btn btn2" href="https://wa.me/2348035590106">Chat on WhatsApp</a></div>
+<section><h2>What We Do</h2><p class="sub">One team. One story. One standard.</p><div class="grid">
+<div class="card"><h3>Physical Branding</h3><p>Business cards, signage, uniforms, vehicle branding, eco-friendly packaging. When someone meets your company in real life, they should feel they are dealing with a real company.</p></div>
+<div class="card"><h3>Digital Branding</h3><p>Websites, LinkedIn, Instagram, Facebook, X, email signatures, pitch decks, explainer videos. Your online office should look like you can be trusted with big work.</p></div>
+<div class="card"><h3>Marketing & Promotional</h3><p>Company profile, flyers, posters, roll-up banners, presentation templates, press kits. Your materials should explain you before you speak.</p></div>
+<div class="card"><h3>Sustainability Messaging</h3><p>Taglines, impact reports, community engagement materials. If you do good work, people should know — without bragging.</p></div>
+</div><div style="text-align:center;margin-top:20px"><a class="btn" href="services.html">See All Services →</a></div></section>
+<section><h2>Companies We Have Worked With</h2><p class="sub">Logos you add in Admin will appear here automatically.</p><div id="clients" class="logos"><p style="color:#888">No client logos yet — add them from Admin.</p></div></section>
+<section><h2>Recent Work</h2><p class="sub">Projects you add in Admin will appear here automatically.</p><div id="projects" class="grid"><p style="color:#888">No projects yet — add them from Admin.</p></div><div style="text-align:center;margin-top:20px"><a class="btn" href="work.html">View All Work →</a></div></section>
+<section><h2>Meet The Team</h2><div id="team" class="grid"><p style="color:#888">Loading team...</p></div><div style="text-align:center;margin-top:20px"><a class="btn" href="team.html">Meet Full Team →</a></div></section>
+<footer><b style="color:#FFD700">GOLD QUBE MEDIA</b><br><span id="footer-info">No. 17, Ahmed Onibudo Street, off Law School, Victoria Island, Lagos<br>07064138090 • 0803 559 0106 • info@goldqubemedia.com</span><br>© 2026 Gold Qube Media. All rights reserved.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const client = supabase.createClient("https://uvisjlzmuuqjaastn.supabase.co","sb_publishable_8mvYVAk0fwjpN_f-mNxaSA_J3SqJZQo");
+async function load(){
+let {data:team}=await client.from('team_members').select('*').order('created_at',{ascending:true});
+if(team && team.length){document.getElementById('team').innerHTML=team.slice(0,2).map(m=>`<div class="card"><h3>${m.name}</h3><p style="color:#FFD700">${m.role||''}</p><p>${m.bio||''}</p></div>`).join('')}
+let {data:proj}=await client.from('projects').select('*').order('created_at',{ascending:false});
+if(proj && proj.length){document.getElementById('projects').innerHTML=proj.slice(0,2).map(p=>`<div class="card"><h3>${p.title}</h3><p style="color:#FFD700">${p.category||''}</p><p>${p.description||''}</p></div>`).join('')}
+let {data:cl}=await client.from('clients').select('*').order('created_at',{ascending:true});
+if(cl && cl.length){document.getElementById('clients').innerHTML=cl.map(c=> c.logo_url ? `<img src="${c.logo_url}" style="height:50px;background:#fff;padding:8px;border-radius:8px" alt="${c.company_name}">` : `<div class="logo-item">${c.company_name}</div>`).join('')}
+}
+load();
+</script>
+</body>
+        </html>
