@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -28,4 +28,16 @@ footer{text-align:center;padding:25px;background:#111;color:#aaa;font-size:13px;
 <section><div id="projects" class="grid"><p style="color:#888">Loading projects...</p></div>
 <div style="text-align:center;margin-top:25px"><p style="color:#bbb;margin-bottom:12px">Want your company to be next?</p><a class="btn" href="contact.html">Start Your Project →</a></div>
 </section>
-<footer><b style="
+<footer><b style="color:#FFD700">GOLD QUBE MEDIA</b><br>No. 17, Ahmed Onibudo Street, off Law School, Victoria Island, Lagos<br>07064138090 • 0803 559 0106 • info@goldqubemedia.com</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const client = supabase.createClient("https://uvisjlzmuuqjaastn.supabase.co","sb_publishable_8mvYVAk0fwjpN_f-mNxaSA_J3SqJZQo");
+async function load(){
+let {data}=await client.from('projects').select('*').order('created_at',{ascending:false});
+if(!data || !data.length){document.getElementById('projects').innerHTML='<p style="color:#888">No projects yet. Check back soon — new work is coming.</p>';return}
+document.getElementById('projects').innerHTML=data.map(p=>`<div class="card">${p.image_url?`<img src="${p.image_url}">`:''}<p style="color:#FFD700;font-size:13px">${p.category||''}</p><h3>${p.title}</h3><p>${p.description||''}</p></div>`).join('');
+}
+load();
+</script>
+</body>
+</html>
